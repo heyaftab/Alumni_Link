@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - ALink</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface">
+    <header class="dashboard-header">
+        <div class="logo dashboard-logo">
+            <span class="logo-orb" aria-hidden="true">
+                <img class="theme-logo theme-logo-light" src="../assets/img/Logo_light_theme.png" alt="">
+                <img class="theme-logo theme-logo-dark" src="../assets/img/Logo_dark_theme.png" alt="">
+            </span>
+            <h1>ALink</h1>
+        </div>
+        <nav>
+            <a href="dashboard.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="connections.html">Connections</a>
+            <a href="admin.html" id="admin-link">Admin</a>
+            <button onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <button class="theme-float" id="themeToggle" title="Toggle theme">🌙</button>
+
+    <div class="profile-container">
+        <div class="profile-card">
+            <h1>My Profile <span id="role-badge" class="role-badge"></span></h1>
+
+            <form id="profile-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your full name" title="Full Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="roll_id">Roll/ID Number</label>
+                        <input type="text" id="roll_id" placeholder="Enter your roll/ID" title="Roll/ID Number">
+                    </div>
+                </div>
+
+                <div class="form-section-title">University Education</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="university_1">Primary University</label>
+                        <select id="university_1" title="Select Primary University">
+                            <option value="">Select Primary University</option>
+                            <option value="BUET">Bangladesh University of Engineering and Technology (BUET)</option>
+                            <option value="DU">University of Dhaka (DU)</option>
+                            <option value="KUET">Khulna University of Engineering & Technology (KUET)</option>
+                            <option value="CUET">Chittagong University of Engineering & Technology (CUET)</option>
+                            <option value="RUET">Rajshahi University of Engineering & Technology (RUET)</option>
+                            <option value="SUST">Shahjalal University of Science and Technology (SUST)</option>
+                            <option value="BRAC">BRAC University</option>
+                            <option value="NSU">North South University (NSU)</option>
+                            <option value="IUT">Islamic University of Technology (IUT)</option>
+                            <option value="AUST">Ahsanullah University of Science and Technology (AUST)</option>
+                            <option value="UIU">United International University (UIU)</option>
+                            <option value="EWU">East West University (EWU)</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="university_2">Secondary University <span class="optional-tag">Optional</span></label>
+                        <select id="university_2" title="Secondary University (optional)">
+                            <option value="">Secondary University (optional)</option>
+                            <option value="BUET">Bangladesh University of Engineering and Technology (BUET)</option>
+                            <option value="DU">University of Dhaka (DU)</option>
+                            <option value="KUET">Khulna University of Engineering & Technology (KUET)</option>
+                            <option value="CUET">Chittagong University of Engineering & Technology (CUET)</option>
+                            <option value="RUET">Rajshahi University of Engineering & Technology (RUET)</option>
+                            <option value="SUST">Shahjalal University of Science and Technology (SUST)</option>
+                            <option value="BRAC">BRAC University</option>
+                            <option value="NSU">North South University (NSU)</option>
+                            <option value="IUT">Islamic University of Technology (IUT)</option>
+                            <option value="AUST">Ahsanullah University of Science and Technology (AUST)</option>
+                            <option value="UIU">United International University (UIU)</option>
+                            <option value="EWU">East West University (EWU)</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section-title">High School / College</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="high_school_1">Primary High School/College</label>
+                        <select id="high_school_1" title="Select Primary School/College">
+                            <option value="">Select Primary School/College</option>
+                            <option value="Notre Dame College">Notre Dame College, Dhaka</option>
+                            <option value="Dhaka College">Dhaka College</option>
+                            <option value="Rajuk Uttara Model College">Rajuk Uttara Model College</option>
+                            <option value="Viqarunnisa Noon College">Viqarunnisa Noon School & College</option>
+                            <option value="Holy Cross College">Holy Cross College, Dhaka</option>
+                            <option value="Adamjee Cantonment College">Adamjee Cantonment College</option>
+                            <option value="Birshreshtha Noor Mohammad College">Birshreshtha Noor Mohammad Public College</option>
+                            <option value="Chittagong College">Chittagong College</option>
+                            <option value="Rajshahi College">Rajshahi College</option>
+                            <option value="Khulna Zilla School">Khulna Zilla School</option>
+                            <option value="BAF Shaheen College">BAF Shaheen College</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="high_school_2">Secondary High School/College <span class="optional-tag">Optional</span></label>
+                        <select id="high_school_2" title="Secondary School/College (optional)">
+                            <option value="">Secondary School/College (optional)</option>
+                            <option value="Notre Dame College">Notre Dame College, Dhaka</option>
+                            <option value="Dhaka College">Dhaka College</option>
+                            <option value="Rajuk Uttara Model College">Rajuk Uttara Model College</option>
+                            <option value="Viqarunnisa Noon College">Viqarunnisa Noon School & College</option>
+                            <option value="Holy Cross College">Holy Cross College, Dhaka</option>
+                            <option value="Adamjee Cantonment College">Adamjee Cantonment College</option>
+                            <option value="Birshreshtha Noor Mohammad College">Birshreshtha Noor Mohammad Public College</option>
+                            <option value="Chittagong College">Chittagong College</option>
+                            <option value="Rajshahi College">Rajshahi College</option>
+                            <option value="Khulna Zilla School">Khulna Zilla School</option>
+                            <option value="BAF Shaheen College">BAF Shaheen College</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section-title">Academic Details</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="major">Major/Field of Study</label>
+                        <select id="major" title="Select Major / Department">
+                            <option value="">Select Major / Department</option>
+                            <option value="CSE">Computer Science & Engineering (CSE)</option>
+                            <option value="EEE">Electrical & Electronic Engineering (EEE)</option>
+                            <option value="ME">Mechanical Engineering (ME)</option>
+                            <option value="CE">Civil Engineering (CE)</option>
+                            <option value="IPE">Industrial & Production Engineering (IPE)</option>
+                            <option value="ChE">Chemical Engineering (ChE)</option>
+                            <option value="BME">Biomedical Engineering (BME)</option>
+                            <option value="Architecture">Architecture</option>
+                            <option value="URP">Urban & Regional Planning (URP)</option>
+                            <option value="BBA">Business Administration (BBA)</option>
+                            <option value="Economics">Economics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="English">English</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="grad_year">Graduation Year</label>
+                        <select id="grad_year" title="Graduation Year">
+                            <option value="">Select Graduation Year</option>
+                            <option value="2028">2028 (Expected)</option>
+                            <option value="2027">2027 (Expected)</option>
+                            <option value="2026">2026 (Expected)</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="2017">2017</option>
+                            <option value="2016">2016</option>
+                            <option value="2015">2015 or earlier</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section-title">Professional Info</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="industry">Industry</label>
+                        <select id="industry" title="Select Industry">
+                            <option value="">Select Industry</option>
+                            <option value="Technology">Technology / Software</option>
+                            <option value="Finance">Finance / Banking</option>
+                            <option value="Consulting">Consulting</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Manufacturing">Manufacturing</option>
+                            <option value="Telecommunications">Telecommunications</option>
+                            <option value="E-commerce">E-commerce / Retail</option>
+                            <option value="Education">Education</option>
+                            <option value="Government">Government / Public Sector</option>
+                            <option value="Startups">Startups</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" placeholder="e.g., Google" title="Current Company">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea id="bio" placeholder="Tell us about yourself..." title="Bio"></textarea>
+                </div>
+
+                <div class="profile-actions">
+                    <button type="submit" class="btn-save">Save Profile</button>
+                </div>
+            </form>
+
+            <!-- Verification Card -->
+            <div class="verification-card" id="verification-card">
+                <div class="verification-header">
+                    <div>
+                        <h3>ID Card Verification</h3>
+                        <p>Upload your university/college ID card for account verification</p>
+                    </div>
+                </div>
+
+                <div id="v-status-container"></div>
+
+                <div id="v-upload-section">
+                    <div class="v-upload-area">
+                        <div class="v-dropzone" id="v-dropzone">
+                            <div class="v-upload-icon">📄</div>
+                            <p class="v-dropzone-title">Drag & drop your ID card here</p>
+                            <p class="v-dropzone-hint">or click to browse files</p>
+                            <p class="v-dropzone-formats">Supports JPG, PNG, PDF — Max 5MB</p>
+                            <input type="file" id="v-file-input" accept=".jpg,.jpeg,.png,.pdf" style="display:none">
+                        </div>
+                    </div>
+
+                    <div id="v-file-info" class="v-file-info" style="display:none">
+                        <span class="v-file-name" id="v-file-name"></span>
+                        <span class="v-file-size" id="v-file-size"></span>
+                        <button class="v-file-remove" id="v-file-remove">&times;</button>
+                    </div>
+
+                    <div id="v-preview-area" style="display:none; margin-top:14px;">
+                        <img id="v-preview-img" alt="ID card preview" style="max-width:100%; max-height:240px; border-radius:10px; border:1px solid var(--border); display:block;">
+                    </div>
+
+                    <button class="v-upload-btn" id="v-upload-btn" disabled>
+                        <span>Upload ID Card</span>
+                    </button>
+
+                    <div id="v-progress-container" style="display:none">
+                        <div class="v-progress-bar">
+                            <div class="v-progress-fill" id="v-progress-fill"></div>
+                        </div>
+                        <span class="v-progress-text" id="v-progress-text">0%</span>
+                    </div>
+                </div>
+
+                <div id="v-declined-feedback" style="display:none; margin-top:16px; padding:14px 18px; border-radius:10px; background:#fff3cd; color:#856404; font-weight:500;">
+                    <strong>Admin Feedback:</strong> <span id="v-feedback-text"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!checkAuth()) return;
+
+            const user = getCurrentUser();
+
+            // Show admin link if user is admin
+            if (user && user.role === 'admin') {
+                document.getElementById('admin-link').style.display = 'inline';
+            }
+
+            // Set role badge
+            const roleBadge = document.getElementById('role-badge');
+            if (user) {
+                roleBadge.textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+                roleBadge.className = 'role-badge role-' + user.role;
+            }
+
+            // Load profile
+            try {
+                const profile = await api.request('/auth/me/profile', 'GET', null, true);
+                if (profile && !profile.detail) {
+                    document.getElementById('name').value = profile.name || '';
+                    document.getElementById('roll_id').value = profile.roll_id || '';
+                    document.getElementById('university_1').value = profile.university_1 || '';
+                    document.getElementById('university_2').value = profile.university_2 || '';
+                    document.getElementById('high_school_1').value = profile.high_school_1 || '';
+                    document.getElementById('high_school_2').value = profile.high_school_2 || '';
+                    document.getElementById('major').value = profile.major || '';
+                    document.getElementById('grad_year').value = profile.grad_year || '';
+                    document.getElementById('industry').value = profile.industry || '';
+                    document.getElementById('company').value = profile.company || '';
+                    document.getElementById('bio').value = profile.bio || '';
+                }
+            } catch (err) {
+                console.error('Error loading profile:', err);
+            }
+
+            // Load verification status
+            const vStatusContainer = document.getElementById('v-status-container');
+            const vUploadSection = document.getElementById('v-upload-section');
+            const vDeclinedFeedback = document.getElementById('v-declined-feedback');
+            const vCard = document.getElementById('verification-card');
+
+            async function loadVerificationStatus() {
+                try {
+                    const resp = await api.request('/student/verification/status', 'GET', null, true);
+                    if (resp && !resp.detail) {
+                        const status = resp.status || 'unverified';
+                        if (status === 'verified') {
+                            vStatusContainer.innerHTML =
+                                '<div class="v-status verified">' +
+                                '<span class="v-status-dot"></span>' +
+                                '<span>Verified - Your account has been verified.</span></div>';
+                            vUploadSection.style.display = 'none';
+                            vDeclinedFeedback.style.display = 'none';
+                        } else if (status === 'pending') {
+                            vStatusContainer.innerHTML =
+                                '<div class="v-status pending">' +
+                                '<span class="v-status-dot"></span>' +
+                                '<span>Pending - Your verification request is being reviewed.</span></div>';
+                            vUploadSection.style.display = 'none';
+                            vDeclinedFeedback.style.display = 'none';
+                        } else if (status === 'declined') {
+                            vStatusContainer.innerHTML =
+                                '<div class="v-status unverified">' +
+                                '<span class="v-status-dot"></span>' +
+                                '<span>Declined - Your ID card was not approved. Please re-upload.</span></div>';
+                            vUploadSection.style.display = 'block';
+                            if (resp.admin_feedback) {
+                                vDeclinedFeedback.style.display = 'block';
+                                document.getElementById('v-feedback-text').textContent = resp.admin_feedback;
+                            }
+                            if (resp.id_card_url) {
+                                showPreview(resp.id_card_url);
+                            }
+                        } else {
+                            vStatusContainer.innerHTML =
+                                '<div class="v-status unverified">' +
+                                '<span class="v-status-dot"></span>' +
+                                '<span>Not Verified - Please upload your ID card below.</span></div>';
+                            vUploadSection.style.display = 'block';
+                            vDeclinedFeedback.style.display = 'none';
+                        }
+                    } else {
+                        vUploadSection.style.display = 'block';
+                    }
+                } catch (err) {
+                    console.error('Error loading verification status:', err);
+                    vUploadSection.style.display = 'block';
+                }
+            }
+
+            await loadVerificationStatus();
+
+            // ---- Verification Upload Logic ----
+            const dropzone = document.getElementById('v-dropzone');
+            const fileInput = document.getElementById('v-file-input');
+            const fileInfo = document.getElementById('v-file-info');
+            const fileName = document.getElementById('v-file-name');
+            const fileSize = document.getElementById('v-file-size');
+            const fileRemove = document.getElementById('v-file-remove');
+            const previewArea = document.getElementById('v-preview-area');
+            const previewImg = document.getElementById('v-preview-img');
+            const uploadBtn = document.getElementById('v-upload-btn');
+            const progressContainer = document.getElementById('v-progress-container');
+            const progressFill = document.getElementById('v-progress-fill');
+            const progressText = document.getElementById('v-progress-text');
+
+            let selectedFile = null;
+
+            function showPreview(url) {
+                previewArea.style.display = 'block';
+                previewImg.src = url;
+            }
+
+            function hidePreview() {
+                previewArea.style.display = 'none';
+                previewImg.src = '';
+            }
+
+            function formatFileSize(bytes) {
+                if (bytes < 1024) return bytes + ' B';
+                if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+                return (bytes / 1048576).toFixed(1) + ' MB';
+            }
+
+            function updateFileUI(file) {
+                selectedFile = file;
+                if (file) {
+                    fileName.textContent = file.name;
+                    fileSize.textContent = formatFileSize(file.size);
+                    fileInfo.style.display = 'flex';
+                    uploadBtn.disabled = false;
+
+                    // Show image preview for image files
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            previewImg.src = e.target.result;
+                            previewArea.style.display = 'block';
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        hidePreview();
+                    }
+                } else {
+                    fileInfo.style.display = 'none';
+                    uploadBtn.disabled = true;
+                    hidePreview();
+                }
+            }
+
+            dropzone.addEventListener('click', () => fileInput.click());
+
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.classList.add('dragover');
+            });
+
+            dropzone.addEventListener('dragleave', () => {
+                dropzone.classList.remove('dragover');
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    const file = e.dataTransfer.files[0];
+                    const validTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+                    if (validTypes.includes(file.type) && file.size <= 5 * 1024 * 1024) {
+                        updateFileUI(file);
+                    } else {
+                        alert('Invalid file. Please upload a JPG, PNG, or PDF file under 5MB.');
+                    }
+                }
+            });
+
+            fileInput.addEventListener('change', () => {
+                if (fileInput.files.length > 0) {
+                    updateFileUI(fileInput.files[0]);
+                }
+            });
+
+            fileRemove.addEventListener('click', () => {
+                fileInput.value = '';
+                updateFileUI(null);
+            });
+
+            uploadBtn.addEventListener('click', async () => {
+                if (!selectedFile) return;
+
+                uploadBtn.disabled = true;
+                uploadBtn.innerHTML = '<span>Uploading...</span>';
+                progressContainer.style.display = 'block';
+                progressFill.style.width = '0%';
+                progressText.textContent = '0%';
+
+                const formData = new FormData();
+                formData.append('file', selectedFile);
+
+                const token = localStorage.getItem('token');
+
+                try {
+                    const xhr = new XMLHttpRequest();
+
+                    xhr.upload.addEventListener('progress', (e) => {
+                        if (e.lengthComputable) {
+                            const pct = Math.round((e.loaded / e.total) * 100);
+                            progressFill.style.width = pct + '%';
+                            progressText.textContent = pct + '%';
+                        }
+                    });
+
+                    const result = await new Promise((resolve, reject) => {
+                        xhr.addEventListener('load', () => {
+                            if (xhr.status >= 200 && xhr.status < 300) {
+                                resolve(JSON.parse(xhr.responseText));
+                            } else {
+                                try {
+                                    reject(JSON.parse(xhr.responseText));
+                                } catch {
+                                    reject({ detail: 'Upload failed' });
+                                }
+                            }
+                        });
+                        xhr.addEventListener('error', () => reject({ detail: 'Network error' }));
+                        xhr.open('POST', '/student/verification');
+                        xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+                        xhr.send(formData);
+                    });
+
+                    progressFill.style.width = '100%';
+                    progressText.textContent = '100%';
+
+                    if (result && !result.detail) {
+                        alert('ID card uploaded successfully! Your verification is pending review.');
+                        await loadVerificationStatus();
+                        fileInput.value = '';
+                        updateFileUI(null);
+                    } else {
+                        alert('Error: ' + (result.detail || 'Upload failed'));
+                    }
+                } catch (err) {
+                    alert('Upload error: ' + (err.detail || 'Unknown error'));
+                }
+
+                uploadBtn.disabled = false;
+                uploadBtn.innerHTML = '<span>Upload ID Card</span>';
+            });
+
+            // Form submit
+            document.getElementById('profile-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const profileData = {
+                    name: document.getElementById('name').value || null,
+                    roll_id: document.getElementById('roll_id').value || null,
+                    university_1: document.getElementById('university_1').value || null,
+                    university_2: document.getElementById('university_2').value || null,
+                    high_school_1: document.getElementById('high_school_1').value || null,
+                    high_school_2: document.getElementById('high_school_2').value || null,
+                    major: document.getElementById('major').value || null,
+                    grad_year: document.getElementById('grad_year').value || null,
+                    industry: document.getElementById('industry').value || null,
+                    company: document.getElementById('company').value || null,
+                    bio: document.getElementById('bio').value || null
+                };
+
+                try {
+                    const endpoint = user.role === 'alumni' ? '/alumni/profile' : '/student/profile';
+                    const result = await api.request(endpoint, 'PUT', profileData, true);
+                    if (result && !result.detail) {
+                        alert('Profile updated successfully!');
+                        window.location.reload();
+                    } else {
+                        alert('Error updating profile: ' + (result.detail || 'Unknown error'));
+                    }
+                } catch (err) {
+                    alert('Error updating profile');
+                }
+            });
+
+            // Theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+            }
+            document.querySelectorAll('.theme-float').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const html = document.documentElement;
+                    const isDark = html.getAttribute('data-theme') === 'dark';
+                    html.setAttribute('data-theme', isDark ? '' : 'dark');
+                    localStorage.setItem('theme', isDark ? '' : 'dark');
+                    btn.textContent = isDark ? '🌙' : '☀️';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
